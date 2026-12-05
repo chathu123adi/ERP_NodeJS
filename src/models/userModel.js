@@ -11,7 +11,7 @@ const User = {
                 
 
                 (err, result) => {
-                    if (err) return reject;
+                    if (err) return reject(error);
                     resolve(result);
                 }
             )
@@ -25,7 +25,7 @@ const User = {
                 'SELECT * FROM users WHERE email = ?', [email],
 
                 (error, result) => {
-                    if (error) return reject;
+                    if (error) return reject(error);
                     resolve(result[0]);
                 }
 
@@ -41,8 +41,21 @@ const User = {
                 'SELECT id, name, email, created_at FROM users WHERE users.id = ?', [id],
 
                 (error, result) => {
-                    if (error) return error;
+                    if (error) return reject(error);
                     resolve(result);
+                }
+            );
+        });
+    },
+
+    updateProfile: (uid, name, email) => {
+        return new Promise((resolve, reject) => {
+            db.query(
+                'UPDATE users SET name = ?, email = ? WHERE id = ?', 
+                [name, email, uid],
+                (error, result) => {
+                    if (error) return reject(error);
+                    resolve(resolve);
                 }
             );
         });

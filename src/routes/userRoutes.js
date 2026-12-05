@@ -17,5 +17,11 @@ router.get("/profile",
     userController.profile
 );
 
+router.put(
+    "/profile",
+    authMiddleware,
+    userController.updateProfile
+)
+
 module.exports = router;
 
