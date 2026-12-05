@@ -11,7 +11,6 @@ const User = {
                 
 
                 (err, result) => {
-                    console.log('err', err);
                     if (err) return reject;
                     resolve(result);
                 }
@@ -33,8 +32,21 @@ const User = {
             );
 
         });
-    }
+    },
+
     //find by email
+    findById: (id) => {
+        return new Promise((resolve, reject) => {
+            db.query(
+                'SELECT id, name, email, created_at FROM users WHERE users.id = ?', [id],
+
+                (error, result) => {
+                    if (error) return error;
+                    resolve(result);
+                }
+            );
+        });
+    }
 }
 
 module.exports = User

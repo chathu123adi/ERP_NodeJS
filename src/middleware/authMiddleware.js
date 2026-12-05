@@ -18,8 +18,7 @@ const authMiddleware = (req, res, next) => {
 
         const decodedUser =  jwt.verify(token, process.env.JWT_SECRET)
 
-        console.log('decode', decodedUser);
-        res.user = decodedUser
+        req.user = decodedUser
         next()
 
         // jwt.verify(token, process.env.JWT_SECRET), (err, decodedUser)  => {
@@ -35,7 +34,7 @@ const authMiddleware = (req, res, next) => {
         
 
     }catch (error){
-        console.log('error', error);
+
         return res.status(401).json({
             message: "Invalid or expire token"
         });

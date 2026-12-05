@@ -12,11 +12,11 @@ exports.register = async (req, res) => {
         const hashedPwd = await bcrypt.hash(password, 12);
         
         await User.create(name, email, hashedPwd);
-        console.log('hashedPwd', hashedPwd);
+        
         return res.status(201).json({message: 'User registered successfully'});
 
     } catch (error) {
-        console.log('error', error);
+        
         return res.status(500).json({message: 'Registration failed'});
     }
 }
@@ -25,12 +25,9 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
     const {email, password} = req.body;
 
-    console.log('email', email);
-
     try{
         const user = await User.login(email, password)
-
-        console.log('user', user);
+        
         if (!user) {
             return res.status(401).json({message: 'Invalid email or password'});
         }
@@ -67,7 +64,6 @@ exports.login = async (req, res) => {
 
 
     } catch (error) {
-        console.log(error);
         return res.status(500).json({message: 'Server error'});
     }
 };
