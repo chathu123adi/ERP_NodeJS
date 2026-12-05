@@ -1,10 +1,5 @@
 require('dotenv').config();
 
-console.log(
-    'JWT SECRET LOADED:',
-    Boolean(process.env.JWT_SECRET)
-);
-
 const express = require('express');
 const app = express();
 
@@ -12,7 +7,9 @@ const app = express();
 app.use(express.json());
 
 const authRoute = require('./routes/authRoutes');
+const userRoute = require("./routes/userRoutes")
 
+app.use("/api/users", userRoute);
 app.use('/api/auth', authRoute);
 
 app.listen(3000, () => {
