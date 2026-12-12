@@ -10,6 +10,7 @@ const authMiddleware = (req, res, next) => {
             });
         }
 
+        
         const token = authHeader.split(" ")[1];
 
         if (!token) {

@@ -24,3 +24,17 @@ register = http://localhost:3000/api/auth/register
 
 register = http://localhost:3000/api/users/profile
 use in request authentication as Bearer "token"
+
+update profile = http://localhost:3000/api/users/profile
+in body
+{
+"name": "john",
+"email": "john@gmail.com"
+}
+
+change password - /api/users/changePassword
+in body
+{
+    "currentPwd": "123456",
+    "newPassword": "1234567" 
+}

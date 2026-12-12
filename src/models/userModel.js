@@ -38,7 +38,7 @@ const User = {
     findById: (id) => {
         return new Promise((resolve, reject) => {
             db.query(
-                'SELECT id, name, email, created_at FROM users WHERE users.id = ?', [id],
+                'SELECT id, name, email, password, created_at FROM users WHERE users.id = ?', [id],
 
                 (error, result) => {
                     if (error) return reject(error);
@@ -56,6 +56,20 @@ const User = {
                 (error, result) => {
                     if (error) return reject(error);
                     resolve(resolve);
+                }
+            );
+        });
+    },
+
+    changePassword: (currentPwd, id) => {
+        return new Promise  ((resolve, reject) => {
+            db.query(
+                'UPDATE users SET password = ? WHERE id = ?',
+                [currentPwd, id],
+                (error, result) => {
+                    console.log('db eror', error);
+                    if (error) return reject(error);
+                    resolve(result);
                 }
             );
         });

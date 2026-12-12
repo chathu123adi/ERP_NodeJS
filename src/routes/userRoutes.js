@@ -23,5 +23,11 @@ router.put(
     userController.updateProfile
 )
 
+router.put(
+    "/changePassword",
+    authMiddleware,
+    userController.changePassword
+)
+
 module.exports = router;
 
