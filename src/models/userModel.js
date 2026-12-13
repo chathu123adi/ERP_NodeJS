@@ -1,4 +1,7 @@
+const { resolve } = require('dns');
 const db = require('../config/database.js');
+const crypto = require('crypto');
+const { rejects } = require('assert');
 
 const User = {
     
@@ -68,6 +71,38 @@ const User = {
                 [currentPwd, id],
                 (error, result) => {
                     console.log('db eror', error);
+                    if (error) return reject(error);
+                    resolve(result);
+                }
+            );
+        });
+    },
+
+    isTokenVerified: (token) =>{
+        return new Promise ((resolve, rejects) => {
+
+            const tokenHashed = crypto
+            .createHash('sha256')
+            .update(token)
+            .digest('hex');
+
+            db.query(
+                'select id FROM revoked_tokens WHERE token_hash =? AND expires_at > NOW()',
+                [tokenHashed],
+                (error, result) => {
+                    if (error) return rejects(error);
+                    resolve(result.length > 0);
+                }
+            );
+        });
+    },
+
+    revokeToken: (hashedToken, expiredAt) => {
+        return new Promise( (resolve, reject) => {
+            db.query (
+                'INSERT INTO revoked_tokens (token_hash, expires_at, created_at) VALUES (?, ?, NOW())',
+                [hashedToken, expiredAt],
+                (error, result) => {
                     if (error) return reject(error);
                     resolve(result);
                 }

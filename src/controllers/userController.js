@@ -1,5 +1,6 @@
 const User = require('../models/userModel.js');
 const bcyrpt = require('bcrypt');
+const JWT = require('jsonwebtoken');
 
 exports.profile = async (req, res) => {
     try {
@@ -83,7 +84,7 @@ exports.changePassword = async (req, res) => {
             currentPwd,
             checkedUser[0].password
         )
-        
+
         if (!isMatch) {
             return res.status(400).json({message: 'Current Password is incorect'});
         }

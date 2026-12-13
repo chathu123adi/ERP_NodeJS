@@ -29,5 +29,11 @@ router.put(
     userController.changePassword
 )
 
+router.post(
+    "/logout",
+    authMiddleware,
+    
+)
+
 module.exports = router;
 
