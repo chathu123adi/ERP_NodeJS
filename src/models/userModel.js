@@ -78,7 +78,7 @@ const User = {
         });
     },
 
-    isTokenVerified: (token) =>{
+    isTokenRevoked: (token) =>{
         return new Promise ((resolve, rejects) => {
 
             const tokenHashed = crypto

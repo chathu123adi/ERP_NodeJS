@@ -28,6 +28,8 @@ The primary goal is to build a flexible ERP platform that can be extended with d
 
 - MySQL Database Integration
 
+- Logout and token invalidation
+
 ## Planned Features
 
 - Role-Based Access Control (RBAC)

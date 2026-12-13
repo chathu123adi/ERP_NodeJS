@@ -21,12 +21,12 @@ const authMiddleware = async (req, res, next) => {
         const decodedUser =  jwt.verify(token, process.env.JWT_SECRET)
 
         //check token blacklist
-        const isRevoked = await User.isTokenVerified(token);
+        const isRevoked = await User.isTokenRevoked(token);
 
         if (isRevoked) {
-            return res.status(400).json({message: "Token has been revoked. Please login again"});
+            return res.status(401).json({message: "Token has been revoked. Please login again"});
         }
-        
+
         req.user = decodedUser
         next()
 
